@@ -3,369 +3,514 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kernelly — Web Builds &amp; Automation</title>
-<meta name="description" content="Kernelly builds practical AI systems for small teams. Six services, one studio. Start with one small paid job, scoped and quoted before we begin.">
+<title>Kernelly — Web Builds, Automation &amp; Writing</title>
+<meta name="description" content="Kernelly is a small AI automation studio in Cairo: websites and WordPress fixes, n8n workflow automation, AI chat assistants, Arabic and English writing, lead research and reporting dashboards. A free first pilot for the onboarding job only.">
+<link rel="canonical" href="https://kernelly-team.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kernelly">
+<meta property="og:title" content="Kernelly — Web Builds, Automation &amp; Writing">
+<meta property="og:description" content="A small AI automation studio in Cairo. Websites, n8n automation, AI chat assistants and Arabic/English writing. Proof you can open: a published n8n template and a Lead-to-Client OS build.">
+<meta property="og:url" content="https://kernelly-team.github.io/">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Kernelly",
+  "url": "https://kernelly-team.github.io/",
+  "email": "kernelly.team@gmail.com",
+  "description": "A small AI automation studio in Cairo building small websites and WordPress fixes, n8n workflow automation, AI chat assistants, and Arabic and English writing.",
+  "founder": {"@type": "Person", "name": "Farouk Hady"},
+  "address": {"@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG"},
+  "areaServed": [{"@type": "Country", "name": "Egypt"}, {"@type": "Place", "name": "Worldwide, remote"}],
+  "knowsLanguage": ["ar", "en"],
+  "makesOffer": [
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Website builds (WordPress, Shopify, custom HTML/CSS)"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Website fixes and care"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "n8n workflow automation"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "AI chat assistants"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Arabic and English writing, translation, transcription, data entry"}},
+    {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "First-run onboarding teardown"}}
+  ]
+}
+</script>
 <style>
 :root{
-  --bg:#101012;
-  --bg2:#161619;
-  --ink:#ECEAE4;
-  --muted:#8f8f96;
-  --faint:#5b5b62;
-  --line:rgba(236,234,228,.14);
-  --teal:#4CC9A8;
-  --amber:#E5A83B;
-  --pink:#E583B8;
-  --coral:#E8836B;
-  --blue:#7FA8D9;
-  --purple:#9B8AE8;
-  --display:'Oswald',sans-serif;
-  --body:'Inter',sans-serif;
-  --mono:'Space Mono',monospace;
-  --serif:'Instrument Serif',serif;
+  --bg:#101012; --bg2:#161619; --ink:#ECEAE4; --muted:#9a9aa1; --faint:#5b5b62;
+  --line:rgba(236,234,228,.14); --teal:#4CC9A8; --amber:#E5A83B; --pink:#E583B8;
+  --coral:#E8836B; --blue:#7FA8D9; --purple:#9B8AE8;
+  --display:'Oswald',sans-serif; --body:'Inter',sans-serif; --mono:'Space Mono',monospace; --serif:'Instrument Serif',serif;
+  --ar:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--ink);color:var(--bg)}
-
-/* ---------- HUD nav ---------- */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
-  padding:18px 32px;background:linear-gradient(to bottom,rgba(16,16,18,.92),rgba(16,16,18,.75) 70%,transparent);backdrop-filter:blur(8px)}
-.nav-links{display:flex;gap:6px;align-items:center}
-.nav-links a{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);
-  padding:7px 14px;border-radius:999px;transition:color .2s}
+  padding:16px 32px;background:linear-gradient(to bottom,rgba(16,16,18,.94),rgba(16,16,18,.72) 70%,transparent)}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);padding:7px 12px;border-radius:999px}
 .nav-links a:hover{color:var(--ink)}
 .nav-links a.active{background:var(--ink);color:var(--bg);font-weight:700}
-.nav-mark{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted)}
+.nav-mark{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--muted)}
 .nav-mark b{color:var(--ink)}
-
-/* ---------- shared chrome ---------- */
+.wrap{max-width:1280px;margin:0 auto}
 .meta-row{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:10px;
-  letter-spacing:.3em;text-transform:uppercase;color:var(--faint);padding:0 32px;border-bottom:1px solid var(--line);height:44px}
-.meta-row .cross{color:var(--faint)}
-section{position:relative;padding:90px 32px 0}
-.micro{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-.display{font-family:var(--display);text-transform:uppercase;line-height:.92;letter-spacing:-.01em;color:var(--ink)}
+  letter-spacing:.3em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line);height:44px}
+section{position:relative;padding:88px 32px 0}
+.display{font-family:var(--display);text-transform:uppercase;line-height:.94;letter-spacing:-.01em;color:var(--ink)}
 .serif{font-family:var(--serif);font-style:italic;font-weight:400}
-
-/* footer metadata strip (deck signature) */
-.foot-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px;border-top:1px solid var(--line)}
-.foot-cell{padding:14px 18px 40px;border-right:1px solid var(--line);position:relative}
+.micro{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.ar{font-family:var(--ar);direction:rtl;text-align:right;line-height:1.85;font-size:16.5px;color:#cfccc6}
+.ar strong{color:var(--ink);font-weight:700}
+.display-ar{font-family:var(--ar);direction:rtl;text-align:right;font-weight:700;line-height:1.35;letter-spacing:0;color:var(--ink)}
+.en{color:#a9a7a1;font-size:13.5px;line-height:1.65}
+.foot-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:70px;border-top:1px solid var(--line)}
+.foot-cell{padding:14px 18px 36px;border-right:1px solid var(--line);position:relative}
 .foot-cell:last-child{border-right:none}
 .foot-cell .tick{position:absolute;top:-1px;left:0;font-family:var(--mono);font-size:9px;color:var(--faint);letter-spacing:.2em}
-.foot-cell .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin:22px 0 26px}
-.foot-cell .val{font-family:var(--body);font-weight:600;font-size:clamp(15px,1.6vw,22px);color:var(--ink)}
-
-/* ---------- hero ---------- */
+.foot-cell .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin:22px 0 22px}
+.foot-cell .val{font-family:var(--body);font-weight:600;font-size:clamp(14px,1.5vw,20px);color:var(--ink)}
 #home{min-height:100svh;display:flex;flex-direction:column;padding-top:0}
-#home .meta-row{margin-top:64px}
-.hero-mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;position:relative;padding:60px 0 30px}
-.hero-word{display:flex;align-items:center;justify-content:center;gap:2vw;width:100%}
-.hero-word .half{font-family:var(--display);font-weight:700;font-size:clamp(70px,15.5vw,230px);line-height:.9;text-transform:uppercase;color:var(--ink)}
-.k-tile{width:clamp(64px,11vw,170px);height:clamp(88px,14.5vw,225px);border:1px solid var(--line);position:relative;
+#home .meta-row{margin-top:60px}
+.hero-mid{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 0 24px}
+.hero-word{display:flex;align-items:center;justify-content:center;gap:1.6vw;width:100%;max-width:100%}
+.hero-word .half{font-family:var(--display);font-weight:700;font-size:clamp(46px,13.2vw,220px);line-height:.9;text-transform:uppercase}
+.k-tile{width:clamp(50px,9.6vw,160px);height:clamp(70px,13vw,215px);border:1px solid var(--line);position:relative;
   display:flex;flex-direction:column;justify-content:space-between;padding:12px;flex:none}
-.k-tile .k{font-family:var(--serif);font-style:normal;font-size:clamp(34px,5.5vw,84px);color:var(--ink);align-self:center;margin-top:6px}
-.k-tile .tag{font-family:var(--mono);font-size:clamp(4px,.52vw,7px);letter-spacing:.2em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
+.k-tile .k{font-family:var(--serif);font-size:clamp(30px,5vw,80px);align-self:center;margin-top:6px}
+.k-tile .tag{font-family:var(--mono);font-size:clamp(4px,.5vw,7px);letter-spacing:.16em;text-transform:uppercase;color:var(--teal);white-space:nowrap}
 .k-tile::before,.k-tile::after{content:'+';position:absolute;font-family:var(--mono);font-size:12px;color:var(--faint)}
-.k-tile::before{top:-14px;left:-8px}
-.k-tile::after{bottom:-16px;right:-8px}
-.hero-sub{display:flex;justify-content:space-between;width:100%;padding:26px 8px 0;gap:20px}
-.hero-sub .left b{display:block;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(15px,1.8vw,24px)}
-.hero-sub .left span,.hero-sub .right span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:8px}
-.hero-sub .right{text-align:right}
-.hero-sub .right b{display:block;font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(15px,1.8vw,24px)}
-
-/* ---------- studio ---------- */
-.studio-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.studio-head h2{font-size:clamp(56px,9vw,140px);font-weight:600}
-.studio-head .right{font-family:var(--mono);font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--muted);padding-bottom:18px}
-.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:60px}
-.tri .cell{border-top:1px solid var(--line);padding:22px 26px 10px 0;position:relative}
-.tri .cell + .cell{padding-left:26px;border-left:1px solid var(--line)}
+.k-tile::before{top:-14px;left:-8px}.k-tile::after{bottom:-16px;right:-8px}
+.hero-sub{display:flex;justify-content:space-between;width:100%;padding:28px 6px 0;gap:28px;align-items:flex-start}
+.hero-sub .col{max-width:46ch}
+.hero-sub .col.ar{max-width:44ch}
+.hero-sub b{display:block;font-family:var(--ar);font-weight:700;font-size:clamp(17px,2vw,25px);line-height:1.5}
+.hero-sub .en b{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.04em;line-height:1.15}
+.hero-sub span{display:block;margin-top:8px}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:26px;padding:13px 18px;max-width:100%;border:1px solid var(--teal);
+  color:var(--teal);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;transition:.2s}
+.cta:hover{background:var(--teal);color:var(--bg)}
+.section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.section-head .display-ar{font-size:clamp(38px,6.4vw,84px)}
+.section-head .display{font-size:clamp(30px,5vw,64px)}
+.section-head .side{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);padding-bottom:12px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:20px}
+.tri .cell{border-top:1px solid var(--line);padding:24px 26px 12px 0}
+.tri .cell + .cell{padding-inline-start:26px;border-inline-start:1px solid var(--line);padding-inline-end:0}
 .tri .num{font-family:var(--mono);font-size:10px;color:var(--teal);letter-spacing:.3em}
-.tri h3{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:10px 0 14px}
-.tri p{font-size:14px;line-height:1.65;color:#b9b7b1;max-width:34ch}
-
-/* ---------- pilot ---------- */
-#pilot .pilot-wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:60px}
-.pilot-title{font-size:clamp(60px,8.4vw,150px);font-weight:700}
-.pilot-free{font-size:clamp(48px,6.4vw,110px);font-weight:700;color:var(--coral);margin-top:26px}
-.pilot-free small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:10px}
-.brief .q{font-family:var(--body);font-weight:600;font-size:clamp(18px,2vw,26px);margin-bottom:34px}
-.brief-item{border-top:1px solid var(--line);padding:18px 0 20px}
+.tri h3{font-family:var(--ar);font-size:16px;font-weight:700;margin:12px 0 10px;direction:rtl;text-align:right}
+.tri p{font-size:13.5px;line-height:1.7;color:#a9a7a1;max-width:36ch}
+.tri .ar{margin-bottom:14px}
+.pilot-wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.pilot-title{font-size:clamp(44px,7vw,104px);font-weight:700}
+.pilot-title .free{color:var(--coral)}
+.pilot-note{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+.brief-item{border-top:1px solid var(--line);padding:20px 0 22px}
 .brief-item .num{font-family:var(--mono);font-size:10px;color:var(--coral);letter-spacing:.3em}
 .brief-item h3{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:8px 0 10px}
-.brief-item p{font-size:14px;line-height:1.65;color:#b9b7b1}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px}
+.brief-item .ar{margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px}
 .steps .cell{border-top:1px solid var(--line);padding:22px 26px 10px 0}
-.steps .cell + .cell{padding-left:26px;border-left:1px solid var(--line)}
-.steps .n{font-family:var(--display);font-weight:700;font-size:44px}
+.steps .cell + .cell{padding-inline-start:26px;border-inline-start:1px solid var(--line)}
+.steps .n{font-family:var(--display);font-weight:700;font-size:42px}
 .steps .n.c1{color:var(--teal)}.steps .n.c2{color:var(--coral)}.steps .n.c3{color:var(--purple)}
-.steps h3{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);margin:8px 0 12px}
-.steps p{font-size:13.5px;line-height:1.65;color:#b9b7b1}
-
-/* ---------- services ---------- */
-.svc-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
-.svc-head h2{font-size:clamp(54px,8.6vw,140px);font-weight:700}
-.svc-head .serif{font-size:clamp(20px,2.4vw,34px);color:#c9c7c1;padding-bottom:14px}
-.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:56px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.svc{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 24px 30px;position:relative;min-height:300px;
-  display:flex;flex-direction:column;transition:background .25s}
+.steps h3{font-family:var(--ar);font-size:15.5px;font-weight:700;margin:8px 0 10px;direction:rtl;text-align:right}
+.steps p{font-size:13px;line-height:1.65;color:#a9a7a1}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 22px 26px;display:flex;flex-direction:column;min-height:280px;transition:background .25s}
 .svc:hover{background:var(--bg2)}
 .svc .top{display:flex;justify-content:space-between;align-items:center}
 .svc .n{font-family:var(--mono);font-size:10px;letter-spacing:.3em;color:var(--faint)}
 .svc .dot{width:8px;height:8px;border-radius:50%}
-.svc h3{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:clamp(22px,2vw,30px);line-height:1.05;margin:22px 0 12px}
-.svc .tagline{font-family:var(--mono);font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
-.svc p{font-size:13px;line-height:1.6;color:#b0aea8}
-.svc .pilot-ex{margin-top:auto;padding-top:18px;font-size:11.5px;line-height:1.55;color:var(--faint)}
-.svc .pilot-ex b{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:6px;font-weight:400}
-.svc:nth-child(1) .pilot-ex b{color:var(--teal)}.svc:nth-child(2) .pilot-ex b{color:var(--amber)}
-.svc:nth-child(3) .pilot-ex b{color:var(--pink)}.svc:nth-child(4) .pilot-ex b{color:var(--coral)}
-.svc:nth-child(5) .pilot-ex b{color:var(--blue)}.svc:nth-child(6) .pilot-ex b{color:var(--purple)}
-.d1{background:var(--teal)}.d2{background:var(--amber)}.d3{background:pink;background:var(--pink)}
-.d4{background:var(--coral)}.d5{background:var(--blue)}.d6{background:var(--purple)}
-
-/* illustrative mockup */
-.mock{margin-top:70px;border:1px solid var(--line);padding:26px;position:relative;background:var(--bg2)}
-.mock .lbl{font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--faint);margin-bottom:22px}
-.mock::before,.mock::after{content:'+';position:absolute;font-family:var(--mono);font-size:12px;color:var(--faint)}
-.mock::before{top:-8px;left:-5px}.mock::after{bottom:-9px;right:-5px}
-.chat{max-width:520px;display:flex;flex-direction:column;gap:12px}
-.chat .from{font-family:var(--mono);font-size:8.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--faint)}
-.chat .bub{border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:13.5px;color:#d8d6d0;max-width:85%}
-.chat .bub.assistant{border-color:rgba(76,201,168,.45);background:rgba(76,201,168,.07)}
-.chat .bub.done{border-style:dashed;font-family:var(--mono);font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--teal)}
-.mock .note{margin-top:22px;font-family:var(--mono);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
-
-/* ---------- contact ---------- */
+.svc h3{font-family:var(--ar);font-size:19px;font-weight:700;margin:16px 0 4px;direction:rtl;text-align:right;line-height:1.4}
+.svc .h3en{font-family:var(--display);font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.06em;color:var(--muted);margin-bottom:12px;text-align:right}
+.svc .tagline{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:12px;text-align:right;direction:rtl}
+.svc p{font-size:12.5px;line-height:1.65;color:#a9a7a1}
+.svc .pilot-ex{margin-top:auto;padding-top:16px;font-size:11px;line-height:1.5;color:var(--faint);text-align:right;direction:rtl;font-family:var(--ar)}
+.svc .pilot-ex b{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:5px;font-weight:400;direction:ltr;text-align:right}
+.d1{background:var(--teal)}.d2{background:var(--amber)}.d3{background:var(--pink)}.d4{background:var(--coral)}.d5{background:var(--blue)}.d6{background:var(--purple)}
+.proof-lede{max-width:62ch;margin-bottom:8px}
+.proof-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:34px;border-top:1px solid var(--line)}
+.proof{border-bottom:1px solid var(--line);padding:34px 0 38px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:44px}
+.proof > div{min-width:0}
+.proof .side .kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.proof h3{font-family:var(--ar);font-size:clamp(21px,2.4vw,30px);font-weight:700;line-height:1.4;direction:rtl;text-align:right}
+.proof h3 + .en-title{font-family:var(--display);text-transform:uppercase;font-size:14px;letter-spacing:.05em;color:var(--muted);margin-top:8px;text-align:right}
+.proof .link{display:inline-block;margin-top:16px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--teal);border-bottom:1px solid rgba(76,201,168,.45);padding-bottom:4px;word-break:break-all}
+.proof .link:hover{color:var(--ink);border-color:var(--ink)}
+.proof .facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px}
+.proof .facts div{min-width:62px}
+.proof .facts b{display:block;font-family:var(--display);font-size:26px;font-weight:600;line-height:1}
+.proof .facts span{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-top:6px}
+.rail{position:relative;padding-inline-start:18px;margin-top:6px;min-width:0}
+.rail::before{content:'';position:absolute;inset-inline-start:0;top:8px;bottom:8px;width:1px;background:var(--line)}
+.step{position:relative;padding:0 0 20px 0}
+.step:last-child{padding-bottom:0}
+.step::before{content:'';position:absolute;inset-inline-start:-22px;top:6px;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--teal)}
+.step .t{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.step .w{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.step .name{font-family:var(--body);font-weight:600;font-size:13.5px;color:var(--ink)}
+.step .d{font-size:12px;line-height:1.6;color:#9c9a94;margin-top:3px}
+.step .d .ar-inline{font-family:var(--ar);direction:rtl;unicode-bidi:isolate}
+.err{margin-top:14px;border:1px solid rgba(232,131,107,.4);background:rgba(232,131,107,.07);border-radius:8px;padding:12px 14px;font-size:12px;line-height:1.6;color:#d9b8ad}
+.err b{color:var(--coral);font-weight:600}
+.code{margin-top:20px;border:1px solid var(--line);background:#0c0c0e;border-radius:8px;overflow:hidden;min-width:0;max-width:100%}
+.code .bar{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+.code pre{padding:14px;overflow-x:auto;max-width:100%;font-family:var(--mono);font-size:11px;line-height:1.7;color:#c9c7c1;direction:ltr;text-align:left}
+.code pre .c{color:#6c6c73}
+.results{margin-top:14px;width:100%;max-width:100%;display:block;overflow-x:auto;border-collapse:collapse;font-size:12px}
+.results th,.results td{text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);color:#b3b1ab}
+.results th{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:400}
+.results td code{font-family:var(--mono);font-size:11px;color:var(--teal)}
+.honest{font-size:11.5px;line-height:1.65;color:var(--faint);margin-top:16px;border-inline-start:2px solid var(--line);padding-inline-start:12px}
+.honest .ar-inline{font-family:var(--ar);direction:rtl;unicode-bidi:isolate}
 #contact{text-align:center;padding-bottom:0}
+#contact .inner{position:relative;padding:50px 0 30px}
 #contact .grat{font-family:var(--mono);font-size:10px;letter-spacing:.4em;text-transform:uppercase;color:var(--faint)}
-#contact .thank{font-family:var(--serif);font-size:clamp(60px,9vw,150px);margin:26px 0 10px;font-weight:400}
-#contact .brand{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.34em;font-size:clamp(16px,2vw,26px);margin-top:26px}
-#contact .who{font-family:var(--mono);font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:30px}
-#contact a.mail{display:inline-block;font-family:var(--mono);font-size:clamp(12px,1.6vw,17px);letter-spacing:.22em;text-transform:uppercase;
-  color:var(--teal);margin-top:14px;border-bottom:1px solid rgba(76,201,168,.4);padding-bottom:6px}
-#contact a.mail:hover{color:var(--ink);border-color:var(--ink)}
-#contact .addr{font-family:var(--mono);font-size:9.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--faint);margin-top:22px}
-#contact .honest{font-family:var(--mono);font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint);margin-top:46px;line-height:2}
+#contact .thank{font-family:var(--ar);font-size:clamp(38px,7vw,90px);font-weight:700;margin:20px 0 6px}
+#contact .mail{display:inline-block;font-family:var(--mono);font-size:clamp(13px,2vw,20px);letter-spacing:.12em;color:var(--teal);margin-top:18px;border-bottom:1px solid rgba(76,201,168,.45);padding-bottom:6px;direction:ltr}
+#contact .mail:hover{color:var(--ink);border-color:var(--ink)}
+#contact .who{font-family:var(--mono);font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);margin-top:26px}
+#contact .addr{font-family:var(--mono);font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--faint);margin-top:14px}
+#contact .honest-note{font-family:var(--mono);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-top:40px;line-height:2}
 .bigk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden}
-.bigk span{font-family:var(--serif);font-size:clamp(300px,44vw,640px);color:rgba(236,234,228,.045);line-height:1}
-#contact .inner{position:relative;padding:40px 0 20px}
-
-/* ---------- responsive ---------- */
-@media(max-width:960px){
+.bigk span{font-family:var(--serif);font-size:clamp(280px,40vw,600px);color:rgba(236,234,228,.045);line-height:1}
+@media(max-width:1024px){
   .svc-grid{grid-template-columns:repeat(2,1fr)}
-  #pilot .pilot-wrap{grid-template-columns:1fr;gap:40px}
+  .pilot-wrap{grid-template-columns:1fr;gap:34px}
+  .proof{grid-template-columns:1fr;gap:22px}
 }
-@media(max-width:680px){
-  nav{padding:14px 16px}
-  .nav-links a{padding:6px 9px;letter-spacing:.18em;font-size:9px}
+@media(max-width:760px){
+  nav{padding:12px 14px}
+  .nav-links a{padding:6px 8px;letter-spacing:.14em;font-size:9px}
+  .nav-links a.hide-sm{display:none}
   .nav-mark{display:none}
-  .meta-row{padding:0 16px}
-  section{padding:70px 16px 0}
-  .svc-grid{grid-template-columns:1fr}
+  section{padding:64px 16px 0}
+  .meta-row{height:38px;font-size:8.5px;letter-spacing:.18em}
+  #home .meta-row{margin-top:52px}
+  .hero-mid{padding:30px 0 16px}
+  .hero-sub{flex-direction:column;gap:18px;padding-top:18px}
+  .hero-sub .col,.hero-sub .col.ar{max-width:none}
   .tri,.steps{grid-template-columns:1fr}
-  .tri .cell + .cell,.steps .cell + .cell{border-left:none;padding-left:0}
-  .foot-grid{grid-template-columns:repeat(2,1fr)}
-  .foot-cell:nth-child(2){border-right:none}
-  .foot-cell{border-bottom:1px solid var(--line)}
-  .hero-sub{flex-direction:column;gap:16px}
-  .hero-sub .right{text-align:left}
+  .tri .cell + .cell,.steps .cell + .cell{border-inline-start:none;padding-inline-start:0}
+  .svc-grid{grid-template-columns:1fr}
+  .svc{min-height:0}
+  .foot-grid{display:none}
   .k-tile .tag{display:none}
+  .section-head{margin-bottom:30px}
+  .proof{padding:26px 0 30px}
 }
 </style>
 </head>
 <body>
-
 <nav>
   <div class="nav-links">
-    <a href="#home" class="active">Home</a>
-    <a href="#studio">Studio</a>
-    <a href="#pilot">Pilot</a>
+    <a href="#studio" class="hide-sm">Studio</a>
+    <a href="#pilot" class="hide-sm">Pilot</a>
     <a href="#services">Services</a>
-    <a href="samples.html">Samples</a>
+    <a href="#proof">Proof</a>
     <a href="#contact">Contact</a>
   </div>
-  <div class="nav-mark"><b>KERNELLY</b> — WEB BUILDS &amp; AUTOMATION</div>
+  <div class="nav-mark"><b>KERNELLY</b> — CAIRO</div>
 </nav>
 
-<!-- ============ HERO ============ -->
 <section id="home">
-  <div class="meta-row"><span class="cross">+ (01)</span><span>Cover</span><span>2026 / Edition +</span></div>
-  <div class="hero-mid">
-    <div class="hero-word">
-      <span class="half">Kern</span>
-      <span class="k-tile"><span class="k">K.</span><span class="tag">Web builds &amp; automation</span></span>
-      <span class="half">elly</span>
+  <div class="wrap">
+    <div class="meta-row"><span>+ (01)</span><span>Cover</span><span>2026 / Edition +</span></div>
+    <div class="hero-mid">
+      <div class="hero-word">
+        <span class="half">Kern</span>
+        <span class="k-tile"><span class="k">K.</span><span class="tag">Cairo studio</span></span>
+        <span class="half">elly</span>
+      </div>
+      <div class="hero-sub">
+        <div class="col ar">
+          <b>استوديو صغير في القاهرة</b>
+          <span>مواقع صغيرة، والأتمتة التي تعمل خلفها، والكتابة حولها. استوديو جديد، ونقولها بصراحة: لا عملاء مُختلقون ولا نتائج مُختلقة.</span>
+          <a class="cta" href="mailto:kernelly.team@gmail.com">راسلنا &nbsp;·&nbsp; kernelly.team@gmail.com</a>
+        </div>
+        <div class="col en">
+          <b>Kernelly</b>
+          <span>Small websites, the automation behind them, and the writing around them. A new studio, and we say so: no invented clients, no invented results.</span>
+        </div>
+      </div>
     </div>
-    <div class="hero-sub">
-      <div class="left"><b>Kernelly</b><span>Small websites, and the automation behind them</span></div>
-      <div class="right"><b>Four Services</b><span>Websites + automation</span></div>
+    <div class="foot-grid">
+      <div class="foot-cell"><span class="tick">01</span><div class="lbl">Studio</div><div class="val">2026 Edition</div></div>
+      <div class="foot-cell"><span class="tick">02</span><div class="lbl">Base</div><div class="val">Cairo, Egypt</div></div>
+      <div class="foot-cell"><span class="tick">03</span><div class="lbl">Inside</div><div class="val">Services 01 to 06</div></div>
+      <div class="foot-cell"><span class="tick">04</span><div class="lbl">Contact</div><div class="val">One email, no forms</div></div>
     </div>
-  </div>
-  <div class="foot-grid">
-    <div class="foot-cell"><span class="tick">01</span><div class="lbl">Studio</div><div class="val">2026 Edition</div></div>
-    <div class="foot-cell"><span class="tick">02</span><div class="lbl">Discipline</div><div class="val">Web + Automation</div></div>
-    <div class="foot-cell"><span class="tick">03</span><div class="lbl">Inside</div><div class="val">Services 01 to 04</div></div>
-    <div class="foot-cell"><span class="tick">04</span><div class="lbl">Offer</div><div class="val">One Small Paid Job</div></div>
   </div>
 </section>
 
-<!-- ============ STUDIO ============ -->
 <section id="studio">
-  <div class="meta-row" style="padding:0;margin-bottom:60px"><span class="cross">+ (02)</span><span>Studio</span><span>About +</span></div>
-  <div class="studio-head">
-    <h2 class="display">Kernelly</h2>
-    <div class="right">Web builds&nbsp; + &nbsp;Automation</div>
-  </div>
-  <div class="tri">
-    <div class="cell">
-      <span class="num">01</span>
-      <h3>The Studio</h3>
-      <p>Kernelly builds small websites and the automation behind them: a site that works, and the busywork around it handled. A new studio, and we say so: no invented clients, no invented results.</p>
+  <div class="wrap">
+    <div class="meta-row" style="margin-bottom:48px"><span>+ (02)</span><span>Studio</span><span>About +</span></div>
+    <div class="section-head">
+      <div>
+        <div class="display-ar">كيرنلي</div>
+        <div class="display" style="font-size:clamp(20px,3vw,34px);margin-top:6px">Kernelly</div>
+      </div>
+      <div class="side">Cairo &nbsp;+&nbsp; Remote</div>
     </div>
-    <div class="cell">
-      <span class="num">02</span>
-      <h3>The Tools</h3>
-      <p>WordPress, Shopify and plain HTML/CSS/JS for the site. n8n, and AI models only where a workflow earns it. No big-platform promises.</p>
+    <div class="tri">
+      <div class="cell">
+        <span class="num">01</span>
+        <h3>الاستوديو</h3>
+        <div class="ar">كيرنلي استوديو صغير للأتمتة والمواقع في القاهرة، يديره <strong>فاروق هادي</strong>. نعمل مع الفرق الصغيرة: موقع يعمل، وأتمتة تُنجز العمل المتكرر من غير تدخل، وكتابة تُسلَّم في موعدها. استوديو جديد، ونقولها بصراحة.</div>
+        <p>The studio: Kernelly builds small websites and the automation behind them, run by Farouk Hady. A new studio, and we say so: no invented clients, no invented results.</p>
+      </div>
+      <div class="cell">
+        <span class="num">02</span>
+        <h3>الأدوات</h3>
+        <div class="ar">أدوات مثبتة، لا وعود منصات كبيرة: ووردبريس وشوبيفاي وHTML/CSS/JS للموقع، وn8n للأتمتة، ونماذج الذكاء الاصطناعي فقط حيث تستحق.</div>
+        <p>The tools: WordPress, Shopify and plain HTML/CSS/JS for the site. n8n, and AI models only where a workflow earns it.</p>
+      </div>
+      <div class="cell">
+        <span class="num">03</span>
+        <h3>المكان</h3>
+        <div class="ar">القاهرة، مصر. نعمل مع فرق صغيرة في أي مكان، عن بُعد، وبالعربية والإنجليزية.</div>
+        <p>The base: Cairo, Egypt. Working with small teams anywhere, remote-friendly, in Arabic and English.</p>
+      </div>
     </div>
-    <div class="cell">
-      <span class="num">03</span>
-      <h3>The Base</h3>
-      <p>Cairo, Egypt. Working with small teams anywhere, remote-friendly.</p>
+    <div class="foot-grid">
+      <div class="foot-cell"><span class="tick">01</span><div class="lbl">Experience</div><div class="val">A New Studio</div></div>
+      <div class="foot-cell"><span class="tick">02</span><div class="lbl">Regions</div><div class="val">Cairo + Remote</div></div>
+      <div class="foot-cell"><span class="tick">03</span><div class="lbl">Focus</div><div class="val">Small Teams</div></div>
+      <div class="foot-cell"><span class="tick">04</span><div class="lbl">Languages</div><div class="val">Arabic + English</div></div>
     </div>
-  </div>
-  <div class="foot-grid">
-    <div class="foot-cell"><span class="tick">01</span><div class="lbl">Experience</div><div class="val">A New Studio</div></div>
-    <div class="foot-cell"><span class="tick">02</span><div class="lbl">Regions</div><div class="val">Cairo + Remote</div></div>
-    <div class="foot-cell"><span class="tick">03</span><div class="lbl">Focus</div><div class="val">Small Teams</div></div>
-    <div class="foot-cell"><span class="tick">04</span><div class="lbl">Tools</div><div class="val">WordPress + n8n</div></div>
   </div>
 </section>
-
-<!-- ============ PILOT ============ -->
 <section id="pilot">
-  <div class="meta-row" style="padding:0;margin-bottom:60px"><span class="cross">+ (03)</span><span>Pilot</span><span>The Offer +</span></div>
-  <div class="pilot-wrap">
-    <div>
-      <h2 class="display pilot-title">First Pilot<br>Scoped</h2>
-      <div class="display pilot-free">One job<small>Paid &nbsp;/&nbsp; Scoped in writing &nbsp;/&nbsp; Keep what we build</small></div>
+  <div class="wrap">
+    <div class="meta-row" style="margin-bottom:48px"><span>+ (03)</span><span>Pilot</span><span>The Offer +</span></div>
+    <div class="pilot-wrap">
+      <div>
+        <div class="display-ar" style="font-size:clamp(36px,5.4vw,72px)">أول تجربة مجانية<br>لوظيفة التهيئة فقط</div>
+        <div class="display pilot-title" style="margin-top:18px">First Pilot<br><span class="free">Free</span> — Onboarding</div>
+        <div class="pilot-note">Onboarding only &nbsp;/&nbsp; Everything else paid &nbsp;/&nbsp; Quoted before we start</div>
+      </div>
+      <div class="brief">
+        <div class="brief-item">
+          <span class="num">01</span>
+          <h3>The Offer</h3>
+          <div class="ar">تجربة أولى مجانية لوظيفة تهيئة المستخدم الجديد فقط: نقرأ أول دقائق المستخدم في منتجك، نحدد نقاط التسرّب، ونقترح إصلاحًا لكل نقطة. أي شيء آخر — موقع، إصلاح، أتمتة، أو كتابة — شغل صغير مدفوع، نحدد نطاقه ونكتب سعره قبل أن نبدأ.</div>
+          <div class="en">One free pilot, for the first-run onboarding job only: a review of a new user's first minutes in your product, the drop-off points, and a fix for each. Everything else — a website, a fix, a workflow, writing — is a small paid job, scoped and quoted before we start.</div>
+        </div>
+        <div class="brief-item">
+          <span class="num">02</span>
+          <h3>The Scope</h3>
+          <div class="ar">التجربة المجانية: منتج واحد، من أول شاشة حتى أول نتيجة. الشغل المدفوع: صفحة واحدة، أو إصلاح واحد، أو مسار أتمتة واحد، صغير بما يكفي لينتهي في أيام.</div>
+          <div class="en">The free pilot: one product, from the first screen to the first result. Paid work: one page, one fix, or one workflow, small enough to finish in days.</div>
+        </div>
+        <div class="brief-item">
+          <span class="num">03</span>
+          <h3>After</h3>
+          <div class="ar">إن أفادك، نتفق على الشغلانة التالية أو سعر بالساعة. وفي كل الحالات تحتفظ بما بنيناه.</div>
+          <div class="en">If it proves useful, we agree the next job or an hourly rate. Either way you keep what we built.</div>
+        </div>
+      </div>
     </div>
-    <div class="brief">
-      <div class="q">Start with one small paid job, so you can judge the work without a big commitment.</div>
-      <div class="brief-item"><span class="num">01</span><h3>The Offer</h3><p>One small paid job: a single small build, either one page or one workflow, scoped and quoted before we start, so you can judge the work without a big commitment.</p></div>
-      <div class="brief-item"><span class="num">02</span><h3>The Scope</h3><p>Agreed in writing before we start: one page, one fix, or one workflow. Small enough to finish in days. One job per business to start.</p></div>
-      <div class="brief-item"><span class="num">03</span><h3>After</h3><p>If it proves useful, we agree the next job or an hourly rate. Either way you keep what we built.</p></div>
+    <div class="steps">
+      <div class="cell"><div class="n c1">01</div><h3>نقرأ أول دقائق المستخدم</h3><p>We read the first run: a short call about what a new user sees, and where they stop.</p></div>
+      <div class="cell"><div class="n c2">02</div><h3>نكتب التقرير مجانًا</h3><p>We write the teardown, free: drop-off points and one concrete fix for each.</p></div>
+      <div class="cell"><div class="n c3">03</div><h3>تحكم أنت</h3><p>You judge it. If it proves useful, we agree the next job or an hourly rate.</p></div>
     </div>
-  </div>
-  <div class="steps">
-    <div class="cell"><div class="n c1">01</div><h3>We pick one job</h3><p>A short call about what is costing you time or leads. We choose the single page or workflow where a first job can prove itself fast.</p></div>
-    <div class="cell"><div class="n c2">02</div><h3>We build the job</h3><p>One small build, in days rather than months, with your real content and tools. Paid, scoped and quoted before we start.</p></div>
-    <div class="cell"><div class="n c3">03</div><h3>You judge the result</h3><p>If it proves useful, we agree the next job or an hourly rate. Either way you keep what we built.</p></div>
-  </div>
-  <div class="foot-grid">
-    <div class="foot-cell"><span class="tick">01</span><div class="lbl">Offer</div><div class="val">One Small Paid Job</div></div>
-    <div class="foot-cell"><span class="tick">02</span><div class="lbl">Scope</div><div class="val">One Small Build</div></div>
-    <div class="foot-cell"><span class="tick">03</span><div class="lbl">Payment</div><div class="val">Quoted Before We Start</div></div>
-    <div class="foot-cell"><span class="tick">04</span><div class="lbl">Commitment</div><div class="val">None</div></div>
+    <div class="foot-grid">
+      <div class="foot-cell"><span class="tick">01</span><div class="lbl">Free</div><div class="val">Onboarding only</div></div>
+      <div class="foot-cell"><span class="tick">02</span><div class="lbl">Everything else</div><div class="val">Paid, quoted first</div></div>
+      <div class="foot-cell"><span class="tick">03</span><div class="lbl">Scope</div><div class="val">One small job</div></div>
+      <div class="foot-cell"><span class="tick">04</span><div class="lbl">Commitment</div><div class="val">None</div></div>
+    </div>
   </div>
 </section>
 
-<!-- ============ SERVICES ============ -->
 <section id="services">
-  <div class="meta-row" style="padding:0;margin-bottom:60px"><span class="cross">+ (04)</span><span>Services</span><span>Four Systems +</span></div>
-  <div class="svc-head">
-    <h2 class="display">Four Services</h2>
-    <div class="serif">Two things done properly: the website, and the work behind it.</div>
+  <div class="wrap">
+    <div class="meta-row" style="margin-bottom:48px"><span>+ (04)</span><span>Services</span><span>Six Services +</span></div>
+    <div class="section-head">
+      <div>
+        <div class="display-ar">ستة خدمات</div>
+        <div class="display" style="font-size:clamp(24px,4vw,44px);margin-top:6px">Six Services</div>
+      </div>
+      <div class="side">Six systems, one studio</div>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="top"><span class="n">01</span><span class="dot d1"></span></div>
+        <h3>بناء المواقع</h3>
+        <div class="h3en">Website Builds</div>
+        <div class="tagline">WordPress + Shopify + HTML/CSS</div>
+        <p class="ar" style="font-size:12.5px;line-height:1.8">موقع نظيف وسريع من خمس إلى خمس عشرة صفحة: الصفحات التي يحتاجها عملك فعلاً، متوافق مع الموبايل من البداية، سهل التعديل، والرسائل تصل إلى بريدك.</p>
+        <p style="margin-top:8px">A clean, fast site of five to fifteen pages, responsive from the start, easy for you to edit, with enquiries reaching your inbox.</p>
+      </div>
+      <div class="svc">
+        <div class="top"><span class="n">02</span><span class="dot d2"></span></div>
+        <h3>إصلاحات ومتابعة</h3>
+        <div class="h3en">Fixes &amp; Care</div>
+        <div class="tagline">WordPress + Shopify</div>
+        <p class="ar" style="font-size:12.5px;line-height:1.8">الموقع شغال لكن فيه مشكلة: إضافة تعطّلت بعد تحديث، فورم توقف عن إرسال الرسائل، الصفحة الرئيسية بطيئة، أو شكل مكسور على الموبايل. نصلحها ونشرح السبب بكلمات بسيطة.</p>
+        <p style="margin-top:8px">The site is up but something is wrong: a plugin conflict after an update, a form that stopped sending leads, a slow homepage, a layout broken on phones. Fixed, with the cause explained plainly.</p>
+      </div>
+      <div class="svc">
+        <div class="top"><span class="n">03</span><span class="dot d3"></span></div>
+        <h3>أتمتة سير العمل</h3>
+        <div class="h3en">Workflow Automation</div>
+        <div class="tagline">n8n</div>
+        <p class="ar" style="font-size:12.5px;line-height:1.8">فريقك يضيّع ساعات في نسخ ولصق بين التطبيقات. نعيد بناء الروتين كأتمتة n8n تعمل وحدها: بيانات تنتقل، شيتات تتحدث، فواتير تُنشأ. مع دليل تشغيل بسيط حتى لا تبقى محبوسًا عندنا.</p>
+        <p style="margin-top:8px">Your team loses hours to copy-paste between apps. We rebuild the routine as an n8n automation that runs on its own, with a simple runbook, so you are never locked in.</p>
+      </div>
+      <div class="svc">
+        <div class="top"><span class="n">04</span><span class="dot d4"></span></div>
+        <h3>مساعد محادثة</h3>
+        <div class="h3en">AI Chat Assistant</div>
+        <div class="tagline">WhatsApp + Website</div>
+        <p class="ar" style="font-size:12.5px;line-height:1.8">العملاء ينتظرون ساعات لأسئلة تجيب عنها كل يوم. مساعد مدرَّب على أسئلتك وأسعارك وسياساتك يرد في ثوانٍ، ويحوّل إلى إنسان عندما لا يعرف. أنت توافق على كل مصدر إجابة قبل التشغيل.</p>
+        <p style="margin-top:8px">Customers wait hours for answers you repeat daily. An assistant trained on your own FAQs, prices and policies replies in seconds and hands off to a human when it cannot help.</p>
+      </div>
+      <div class="svc">
+        <div class="top"><span class="n">05</span><span class="dot d5"></span></div>
+        <h3>الكتابة</h3>
+        <div class="h3en">Writing</div>
+        <div class="tagline">Arabic + English</div>
+        <p class="ar" style="font-size:12.5px;line-height:1.8">كتابة عربية وإنجليزية: محتوى تسويقي وإعلاني، صفحات مواقع، ترجمة من وإلى العربية، تفريغ صوت وفيديو، وإدخال بيانات. تسليم في الموعد، ومراجعة قبل التسليم.</p>
+        <p style="margin-top:8px">Copy in Arabic and English: marketing and ad copy, website pages, translation to and from Arabic, audio and video transcription, and data entry. On time, reviewed before delivery.</p>
+      </div>
+      <div class="svc">
+        <div class="top"><span class="n">06</span><span class="dot d6"></span></div>
+        <h3>تهيئة المستخدم الجديد</h3>
+        <div class="h3en">First-Run Onboarding</div>
+        <div class="tagline">The free first pilot</div>
+        <p class="ar" style="font-size:12.5px;line-height:1.8">المستخدم الجديد يرحل قبل أول نتيجة. مراجعة شاشة بشاشة لأول تجربة، ثم إصلاحات: قوائم، رسائل، تلميحات داخل المنتج. الحكم على أرقام التنشيط عندك. الوظيفة الوحيدة التي نقدمها كتجربة أولى مجانية.</p>
+        <p style="margin-top:8px">New users drift away before their first win. A screen-by-screen teardown of the first run, then fixes: checklists, emails, in-product nudges. Judged on your own activation numbers. The only job offered as a free first pilot.</p>
+      </div>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-cell"><span class="tick">01</span><div class="lbl">Services</div><div class="val">01 to 06</div></div>
+      <div class="foot-cell"><span class="tick">02</span><div class="lbl">Free</div><div class="val">Onboarding only</div></div>
+      <div class="foot-cell"><span class="tick">03</span><div class="lbl">Everything else</div><div class="val">One small paid job</div></div>
+      <div class="foot-cell"><span class="tick">04</span><div class="lbl">Languages</div><div class="val">Arabic + English</div></div>
+    </div>
   </div>
-  <div class="svc-grid" style="grid-template-columns:repeat(2,1fr)">
-    <div class="svc">
-      <div class="top"><span class="n">01</span><span class="dot d1"></span></div>
-      <h3>Website Builds</h3>
-      <div class="tagline">WordPress + Shopify + custom HTML/CSS</div>
-      <p>A clean, fast site of five to fifteen pages: the pages your business actually needs, responsive from the start, easy for you to edit, and wired so enquiries reach your inbox.</p>
-      <div class="pilot-ex"><b>Example Pilot</b>A five-page site for a clinic or a small shop, built from your content, live in a week. (Illustration, not a past client.)</div>
+</section>
+<section id="proof">
+  <div class="wrap">
+    <div class="meta-row" style="margin-bottom:48px"><span>+ (05)</span><span>Proof</span><span>Open it yourself +</span></div>
+    <div class="section-head">
+      <div>
+        <div class="display-ar">ما يمكنك فتحه الآن</div>
+        <div class="display" style="font-size:clamp(24px,4vw,44px);margin-top:6px">What you can open</div>
+      </div>
+      <div class="side">No clients. Two builds.</div>
     </div>
-    <div class="svc">
-      <div class="top"><span class="n">02</span><span class="dot d2"></span></div>
-      <h3>Fixes &amp; Care</h3>
-      <div class="tagline">WordPress + Shopify</div>
-      <p>The site is up but something is wrong: a plugin conflict after an update, a form that stopped sending leads, a slow homepage, a layout broken on phones. Fixed, with the cause explained in plain words, and an option to have it watched monthly.</p>
-      <div class="pilot-ex"><b>Example Pilot</b>A contact form that had stopped delivering, traced and fixed the same day. (Illustration, not a past client.)</div>
-    </div>
-    <div class="svc">
-      <div class="top"><span class="n">03</span><span class="dot d3"></span></div>
-      <h3>Workflow Automation</h3>
-      <div class="tagline">n8n</div>
-      <p>Your team loses hours to copy-paste work between apps. We rebuild the routine as an n8n automation that runs on its own: data moved, sheets updated, invoices generated. A simple runbook, so you are never locked in.</p>
-      <div class="pilot-ex"><b>Example Pilot</b>New orders land in a tracking sheet, customers get confirmations, you get a daily summary. (Illustration, not a past client.)</div>
-    </div>
-    <div class="svc">
-      <div class="top"><span class="n">04</span><span class="dot d4"></span></div>
-      <h3>AI Chat Assistant</h3>
-      <div class="tagline">WhatsApp + Website</div>
-      <p>Customers wait hours for answers you repeat every day. An assistant trained on your own FAQs, price lists and policies replies in seconds and hands off to a human when it cannot help. You approve every answer source before it goes live.</p>
-      <div class="pilot-ex"><b>Example Pilot</b>A booking assistant for a clinic: hours, prices, appointments, all day. (Illustration, not a past client.)</div>
-    </div>
-  </div>
+    <div class="ar proof-lede">استوديو جديد، فلا عملاء ولا دراسات حالة. لدينا شيئان بنيناهما بأنفسنا، ويمكنك فتحهما والحكم عليهما بنفسك.</div>
+    <p class="en" style="margin-top:10px;max-width:62ch">A new studio, so no clients and no case studies. Two things we built, open for you to judge.</p>
 
-  <div class="mock">
-    <div class="lbl">Illustrative system mockup — not a client project</div>
-    <div class="chat">
-      <span class="from">Customer</span>
-      <div class="bub">Do you deliver to Nasr City?</div>
-      <span class="from" style="text-align:right">Kernelly Assistant</span>
-      <div class="bub assistant" style="align-self:flex-end">Yes, delivery takes 45–60 min. Want me to book a slot?</div>
-      <div class="bub done">Booked — Thu 5:30 PM</div>
-    </div>
-    <div class="note">Service 04 — AI chat assistant — WhatsApp + Website</div>
-  </div>
+    <div class="proof-grid">
+      <div class="proof">
+        <div class="side">
+          <div class="kicker">01 / Published</div>
+          <h3>قالب منشور في مكتبة n8n</h3>
+          <div class="en-title">Ticket triage &amp; SLA escalation</div>
+          <a class="link" href="https://n8n.io/workflows/24131" target="_blank" rel="noopener">n8n.io/workflows/24131 &rarr;</a>
+          <div class="facts">
+            <div><b>27</b><span>sample tickets</span></div>
+            <div><b>24</b><span>triaged</span></div>
+            <div><b>12</b><span>SLA breaches</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="ar">قالب يعمل، منشور باسم كيرنلي في مكتبة n8n العامة: يستقبل تذاكر الدعم، يتحقق منها ويستبعد الناقص والمكرر، يحسب درجة الإلحاح ووقت اتفاقية الخدمة المتبقي، يوزّع كل تذكرة على قائمة أولوية، ويكتب تقرير فرز ورسالة تصعيد عند تجاوز الـSLA.</div>
+          <p class="en" style="margin-top:10px">A working template, published under Kernelly in the public n8n library: it validates support tickets, quarantines the incomplete and the duplicate, scores urgency, computes the SLA time remaining, routes each ticket to a priority queue, and writes a triage report plus an escalation message when an SLA is breached. The numbers above are the published test run on sample data.</p>
+        </div>
+      </div>
 
-  <div class="foot-grid">
-    <div class="foot-cell"><span class="tick">01</span><div class="lbl">Services</div><div class="val">01 to 04</div></div>
-    <div class="foot-cell"><span class="tick">02</span><div class="lbl">Model</div><div class="val">One Small Paid Job</div></div>
-    <div class="foot-cell"><span class="tick">03</span><div class="lbl">Scope</div><div class="val">One Small Build Each</div></div>
-    <div class="foot-cell"><span class="tick">04</span><div class="lbl">Tools</div><div class="val">WordPress + n8n</div></div>
+      <div class="proof">
+        <div class="side">
+          <div class="kicker">02 / Demo build</div>
+          <h3>نظام من العميل المحتمل إلى العميل</h3>
+          <div class="en-title">Lead-to-Client OS — three workflows</div>
+          <div class="facts">
+            <div><b>3</b><span>linked workflows</span></div>
+            <div><b>3</b><span>error branches</span></div>
+            <div><b>4</b><span>test cases</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="ar">ثلاثة مسارات مترابطة في n8n تأخذ عملاً خدميًا صغيرًا من «أرسل النموذج» إلى «تمت المتابعة وكُتب التقرير»: استقبال العميل المحتمل وتقييمه وتوجيهه، محرك متابعة يعمل كل ساعة، وتقرير أسبوعي مع فحص صحة. كل مسار فيه فرع أخطاء يرسل بريدًا باسم العقدة التي فشلت ورابط التنفيذ.</div>
+          <p class="en" style="margin-top:10px">Three connected n8n workflows that take a small service business from "form submitted" to "followed up, tracked and reported": lead intake, scoring and routing; an hourly follow-up engine; and a weekly report with a health check. Every workflow carries an error branch that emails the failing node and the execution link.</p>
+
+          <div class="rail">
+            <div class="step">
+              <div class="t"><span class="w">01</span><span class="name">Intake, scoring &amp; routing</span></div>
+              <div class="d">Webhook &rarr; validate and normalise (bad input gets HTTP 400) &rarr; drop duplicates seen in 24h &rarr; enrich with 3 retries &rarr; score 0&ndash;100 &rarr; hot (instant email to sales), warm (Sheet: Warm), cold (Sheet: Nurture). A GET /health endpoint answers the watchdog.</div>
+            </div>
+            <div class="step">
+              <div class="t"><span class="w">02</span><span class="name">Follow-up engine (hourly)</span></div>
+              <div class="d">Picks due steps (day 0, day 3, day 7), sends one at a time and paced, writes progress back to the sheet, and flags a failed send without blocking the rest.</div>
+            </div>
+            <div class="step">
+              <div class="t"><span class="w">03</span><span class="name">Weekly report + health check</span></div>
+              <div class="d">Monday 08:00 KPI digest (new leads, average score, top 5, failed sends). Every 15 minutes it pings /health and only emails after three failed tries.</div>
+            </div>
+          </div>
+          <div class="err"><b>Error branch on every workflow:</b> an Error Trigger emails the failing node and the execution link, so a break is reported instead of silent.</div>
+
+          <div class="code">
+            <div class="bar"><span>test.sh</span><span>4 cases</span></div>
+            <pre><span class="c"># ./test.sh https://YOUR-N8N/webhook/lead-intake</span>
+for f in hot-lead cold-lead invalid-lead hot-lead; do
+  curl -s -X POST "$URL" -H 'Content-Type: application/json' -d @samples/$f.json
+done</pre>
+          </div>
+          <table class="results">
+            <tr><th>Case</th><th>Expected</th></tr>
+            <tr><td>hot lead</td><td><code>200</code> &middot; tier hot &middot; email to sales</td></tr>
+            <tr><td>cold lead</td><td><code>200</code> &middot; tier cold &middot; Nurture row</td></tr>
+            <tr><td>invalid lead</td><td><code>400</code></td></tr>
+            <tr><td>hot lead again</td><td><code>200</code> &middot; duplicate_ignored</td></tr>
+          </table>
+          <div class="honest"><span class="ar-inline">مشروع تجريبي بنيناه بأنفسنا، اختُبر ببيانات تجريبية، ولم يُشغَّل لعميل.</span> &nbsp;A demo build, tested with sample data, never run for a client. The test script ships with the project and runs against any n8n instance.</div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-grid">
+      <div class="foot-cell"><span class="tick">01</span><div class="lbl">Proof</div><div class="val">One published, one demo</div></div>
+      <div class="foot-cell"><span class="tick">02</span><div class="lbl">Clients</div><div class="val">None claimed</div></div>
+      <div class="foot-cell"><span class="tick">03</span><div class="lbl">Samples</div><div class="val"><a href="samples.html" style="border-bottom:1px solid var(--line)">Two demo builds</a></div></div>
+      <div class="foot-cell"><span class="tick">04</span><div class="lbl">Source</div><div class="val">Open in n8n</div></div>
+    </div>
   </div>
 </section>
 
-<!-- ============ CONTACT ============ -->
 <section id="contact">
-  <div class="meta-row" style="padding:0"><span class="cross">+ (05)</span><span>Contact</span><span>Start a Small Job +</span></div>
-  <div class="inner">
-    <div class="bigk"><span>K</span></div>
-    <div class="note" style="margin-bottom:24px">Demo builds, labelled as samples, not client work: <a href="samples.html">kernelly-team.github.io/samples.html</a></div>
-    <div class="grat">With gratitude</div>
-    <div class="thank serif">Thank you</div>
-    <div class="brand">Kernelly</div>
-    <div class="who">Farouk Hady — Founder</div>
-    <a class="mail" href="mailto:kernelly.team@gmail.com">kernelly.team@gmail.com</a>
-    <div class="addr">Building 30, Street 9, El Mokattam, Cairo, Egypt</div>
-    <div class="honest">A new studio. No invented clients, no invented results.<br>Every mockup on this page is labelled illustrative.</div>
-  </div>
-  <div class="foot-grid" style="text-align:left">
-    <div class="foot-cell"><span class="tick">01</span><div class="lbl">Founder</div><div class="val">Farouk Hady</div></div>
-    <div class="foot-cell"><span class="tick">02</span><div class="lbl">Email</div><div class="val">kernelly.team</div></div>
-    <div class="foot-cell"><span class="tick">03</span><div class="lbl">Based in</div><div class="val">Cairo, Egypt</div></div>
-    <div class="foot-cell"><span class="tick">04</span><div class="lbl">Portfolio</div><div class="val">2026</div></div>
+  <div class="wrap">
+    <div class="meta-row"><span>+ (06)</span><span>Contact</span><span>One email +</span></div>
+    <div class="inner">
+      <div class="bigk"><span>K</span></div>
+      <div class="grat">With gratitude</div>
+      <div class="thank">اكتب لنا</div>
+      <div class="ar" style="max-width:44ch;margin:6px auto 0">أخبرنا بما يحتاجه عملك: موقع، إصلاح، أتمتة، كتابة، أو مراجعة تهيئة مجانية. نرد من نفس البريد.</div>
+      <a class="mail" href="mailto:kernelly.team@gmail.com">kernelly.team@gmail.com</a>
+      <div class="who">Farouk Hady — Founder, Kernelly</div>
+      <div class="addr">Cairo, Egypt &nbsp;·&nbsp; Remote, Arabic + English</div>
+      <div class="honest-note">A new studio. No invented clients, no invented results. Every sample on this site is labelled as a sample.</div>
+    </div>
   </div>
 </section>
 
 <script>
-// nav active state on scroll
 const secs=[...document.querySelectorAll('section')];
 const links=[...document.querySelectorAll('.nav-links a')];
-const obs=new IntersectionObserver(es=>{
-  es.forEach(e=>{if(e.isIntersecting){
-    links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));
-  }});
-},{rootMargin:'-40% 0px -55% 0px'});
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id));}});},{rootMargin:'-40% 0px -55% 0px'});
 secs.forEach(s=>obs.observe(s));
 </script>
 </body>
